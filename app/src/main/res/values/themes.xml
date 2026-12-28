@@ -1,0 +1,1 @@
+<resources><style name="Theme.Trollity" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">#0D0F0E</item><item name="android:statusBarColor">#0D0F0E</item></style></resources>
