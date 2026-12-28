@@ -1,0 +1,1 @@
+package com.trollity.app object VoiceEngine { init { try { System.loadLibrary("trollity_dsp") } catch (_: UnsatisfiedLinkError) {} } external fun setActive(on: Boolean) external fun setPreset(id: Int) external fun setPitch(value: Float) external fun getLatencyMs(): Float val presets = listOf("Normal", "Deep", "High", "Robot", "Alien", "Echo") }
