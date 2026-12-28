@@ -1,2 +1,1 @@
-# Trolity.github.io
-A trolling tool for voice changing features in Android.
+# Trollity\nAndroid real-time voice changer built with **Rust** (`trollity_dsp`), **Oboe**, **Kotlin**, and **Jetpack Compose**.\n- **Presets:** Normal, Deep, High, Robot, Alien, Echo + custom pitch slider.\n- **Overlay:** Draggable compact/expanded floating window (`WindowManager`).\n- **Audio routing note:** Android security prevents apps from universally replacing another app's microphone input (e.g., Roblox Voice Chat) without hardware loopback or OS-level routing.\n- **Build:** `cargo ndk -t arm64-v8a -o app/src/main/jniLibs build --release --manifest-path rust/Cargo.toml && ./gradlew assembleDebug`
