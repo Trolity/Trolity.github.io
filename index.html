@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trollity — Real-Time Android Voice Changer</title>
+<meta name="description" content="Trollity is a real-time Android voice changer with a floating overlay control panel. Deep, high-pitch, robot, alien, echo and custom pitch effects, processed live with low-latency native audio." />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">●</span> Trollity
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#overlay">Floating Overlay</a>
+      <a href="#roblox">Roblox &amp; Routing</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <h1>Real-time voice changing,<br/><span class="accent">without leaving your game.</span></h1>
+      <p class="sub">
+        Trollity processes your microphone live — deep, high, robot, alien, echo,
+        or a custom pitch — with a draggable floating panel that stays on top of
+        other apps. Native C++ audio engine, built for low latency.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#download">Get the APK</a>
+        <a class="btn btn-ghost" href="#features">See how it works</a>
+      </div>
+    </div>
+    <div class="hero-glow" aria-hidden="true"></div>
+  </section>
+
+  <section id="features" class="section">
+    <h2>Six live voice effects</h2>
+    <p class="section-sub">Every effect below is real signal processing running on-device — nothing here is a mock button.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">▾</div>
+        <h3>Deep Voice</h3>
+        <p>Lowers pitch roughly a perfect fourth for a heavier, older-sounding tone.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">▴</div>
+        <h3>High Pitch</h3>
+        <p>Raises pitch for a lighter, chipmunk-adjacent tone, without changing speed.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">◆</div>
+        <h3>Robot</h3>
+        <p>Pitch shift combined with ring modulation for a metallic, mechanical buzz.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">✦</div>
+        <h3>Alien</h3>
+        <p>Raised pitch with a slow warble modulation for an otherworldly wobble.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">↻</div>
+        <h3>Echo</h3>
+        <p>Feedback delay line layered under your natural voice.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙</div>
+        <h3>Custom Pitch</h3>
+        <p>Drag a slider to dial in any pitch shift, saved as your own preset.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="overlay" class="section alt">
+    <div class="split">
+      <div class="split-text">
+        <h2>A floating panel that follows you</h2>
+        <p>
+          Once granted the overlay permission, Trollity's control panel floats
+          above other apps. Drag it anywhere on screen, tap to expand it for
+          full preset switching, or collapse it to a small toggle while you play.
+        </p>
+        <ul class="checklist">
+          <li>Draggable, snaps to screen edges</li>
+          <li>Compact and expanded modes</li>
+          <li>Enable/disable processing with one tap</li>
+          <li>Switch presets without opening the app</li>
+        </ul>
+      </div>
+      <div class="split-visual">
+        <div class="mock-phone">
+          <div class="mock-overlay">
+            <div class="mock-overlay-row">
+              <span class="dot"></span> Trollity
+            </div>
+            <div class="mock-overlay-row small">Robot · Live</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roblox" class="section">
+    <h2>About Roblox &amp; other apps — read this first</h2>
+    <div class="honesty-box">
+      <p>
+        <strong>Trollity cannot replace another app's microphone input.</strong>
+        Android does not allow one app to silently intercept or substitute the
+        audio stream that another app — including Roblox — sends to its own
+        voice chat system. Any product that claims to do this without your
+        explicit, supported routing is misrepresenting what's possible on
+        stock Android.
+      </p>
+      <p>
+        What Trollity <em>does</em> do honestly:
+      </p>
+      <ul class="checklist">
+        <li>Processes your mic in real time and plays it back / records it <strong>inside Trollity</strong></li>
+        <li>Lets you preview and export processed audio clips</li>
+        <li>Where your device exposes a selectable virtual audio input (varies by OEM and Android version), Trollity can offer itself as that input source for apps that let you choose one</li>
+        <li>Never injects code into, modifies, or reads memory from Roblox or any other app</li>
+      </ul>
+      <p>
+        Whether a processed voice reaches another app's voice chat depends on
+        that app and your device exposing a selectable input — Trollity will
+        always tell you plainly, in-app, which effects are "in-app only" versus
+        "available as a selectable input" on your device.
+      </p>
+    </div>
+  </section>
+
+  <section id="download" class="section alt">
+    <h2>Download</h2>
+    <p class="section-sub">
+      Builds are produced automatically by GitHub Actions from the
+      <a href="https://github.com/Trolity/Trollity" target="_blank" rel="noopener">source repository</a>.
+      Debug APKs are attached to each workflow run; tagged releases will appear here.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/Trolity/Trollity/releases" target="_blank" rel="noopener">Releases</a>
+      <a class="btn btn-ghost" href="https://github.com/Trolity/Trollity/actions" target="_blank" rel="noopener">Build Artifacts</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Trollity is an independent project and is not affiliated with, endorsed by, or associated with Roblox Corporation.</p>
+  <p>&copy; <span id="year"></span> Trolity</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
