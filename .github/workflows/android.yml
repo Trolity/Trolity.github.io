@@ -1,26 +1,2 @@
-name: Build Trollity
-on: [push, workflow_dispatch]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
-      - uses: dtolnay/rust-toolchain@stable
-        with: { targets: aarch64-linux-android,armv7-linux-androideabi }
-      - uses: Swatinem/rust-cache@v2
-        with: { workspaces: rust }
-      - uses: android-actions/setup-android@v3
-        with: { packages: platform-tools platforms;android-36 build-tools;36.0.0 ndk;27.0.12077973 }
-      - uses: gradle/actions/setup-gradle@v4
-      - name: Build Rust native libraries
-        run: cargo install --locked cargo-ndk && cargo ndk -t arm64-v8a -t armeabi-v7a -o app/src/main/jniLibs build --release --manifest-path rust/Cargo.toml
-      - name: Ensure Gradle wrapper
-        run: if [ ! -f ./gradlew ]; then gradle wrapper --gradle-version 8.11.1; fi && chmod +x ./gradlew
-      - name: Build APK and AAB
-        run: ./gradlew assembleDebug bundleRelease
-      - uses: actions/upload-artifact@v4
-        with: { name: trollity-debug-apk, path: app/build/outputs/apk/debug/*.apk }
-      - uses: actions/upload-artifact@v4
-        with: { name: trollity-aab, path: app/build/outputs/bundle/release/*.aab }
+- name: Build Rust native libraries
+        run: cargo install --locked cargo-ndk && (cd rust && cargo ndk -t arm64-v8a -t armeabi-v7a -o ../app/src/main/jniLibs build --release)
