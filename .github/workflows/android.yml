@@ -33,7 +33,7 @@ jobs:
         run: |
           cargo install --locked cargo-ndk
           if [ -f rust/Cargo.toml ]; then
-            cargo ndk -t arm64-v8a -t armeabi-v7a -o app/src/main/jniLibs build --release --manifest-path rust/Cargo.toml
+            (cd rust && cargo ndk -t arm64-v8a -t armeabi-v7a -o ../app/src/main/jniLibs build --release)
           else
             echo "rust/Cargo.toml not found; skipping native Rust build"
           fi
